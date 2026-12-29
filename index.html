@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172d4d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Number Nook">
+  <title>Number Nook - Year 3 Maths</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10" fill="#fff"/><path d="M17 15h14M17 24h14M17 33h14" stroke="#172d4d" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="24" r="2" fill="#ffb82e"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Number Nook</div>
+        <div class="brand-subtitle">YEAR 3 MATHS</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="installButton" class="install-button" type="button" hidden>Download app</button>
+      <button class="score-pill" type="button" aria-label="Your score">
+        <span class="star-mini">★</span>
+        <strong id="headerScore">0</strong>
+        <span>points</span>
+      </button>
+      <button class="avatar" type="button" aria-label="Profile">A</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-heading">Choose a topic</div>
+      <nav id="topicList" class="topic-list" aria-label="Math topics"></nav>
+      <div class="progress-card">
+        <div class="progress-ring" id="progressRing">
+          <span id="progressPercent">0%</span>
+        </div>
+        <div>
+          <strong>Today's progress</strong>
+          <span id="progressText">0 of 100 answered</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="quiz-area">
+      <div class="quiz-top">
+        <div>
+          <div id="topicLabel" class="topic-label">NUMBER &amp; PLACE VALUE</div>
+          <h1 id="questionTitle">Question 1</h1>
+        </div>
+        <div class="streak"><span>🔥</span><strong id="streakCount">0</strong><small>streak</small></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-number" id="questionNumber">1</div>
+        <p id="questionText" class="question-text"></p>
+        <div id="answerGrid" class="answer-grid"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div id="workingPanel" class="working-panel" hidden>
+          <strong>Theory</strong>
+          <p id="workingText"></p>
+        </div>
+        <div class="card-actions">
+          <div class="left-actions">
+            <button id="skipButton" class="text-button" type="button">Skip</button>
+          </div>
+          <button id="checkButton" class="check-button" type="button" disabled>Check answer <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="bottom-progress">
+        <div class="progress-track"><div id="questionProgress" class="progress-fill"></div></div>
+        <div class="progress-caption"><span id="questionCounter">1 / 100</span><span id="answeredCounter">0 answered</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
